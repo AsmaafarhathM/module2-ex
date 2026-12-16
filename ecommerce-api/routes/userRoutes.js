@@ -1,20 +1,9 @@
 const express = require('express');
 const router = express.Router();
+const userController = require('../controllers/userController');
 
-// GET /users
-router.get('/', (req, res) => {
-    res.send('Fetching all users');
-});
-
-// POST /users
-router.post('/', (req, res) => {
-    res.send('Adding a new user');
-});
-
-// GET /users/:id
-router.get('/:id', (req, res) => {
-    const { id } = req.params;
-    res.send(`Fetching user with ID: ${id}`);
-});
+router.get('/', userController.getAllUsers);
+router.post('/', userController.addUser);
+router.get('/:id', userController.getUserById);
 
 module.exports = router;
