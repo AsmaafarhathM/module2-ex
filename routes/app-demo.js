@@ -1,7 +1,7 @@
 const express = require('express')
 const app = express();
-const orderRouter = require('./routes/orders')
-const userRouter = require('./routes/users')
+const orderRouter = require('./orders')
+const userRouter = require('./users')
 
 app.use("/orders", orderRouter);
 app.use("/users", userRouter);
