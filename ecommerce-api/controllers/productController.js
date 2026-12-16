@@ -1,26 +1,37 @@
-const productService = require('../services/productService');
+const { sendResponse } = require('../utils/response');
 
-// GET /products
-const getAllProducts = (req, res) => {
-    const result = productService.getAllProducts();
-    res.send(result);
+const getAllProducts = (req, res, next) => {
+    try {
+        return sendResponse(res, 'Fetching all products');
+    } catch (err) {
+        next(err);
+    }
 };
 
-// GET /products/:id
-const getProductById = (req, res) => {
-    const { id } = req.params;
-    const result = productService.getProductById(id);
-    res.send(result);
+const addProduct = (req, res, next) => {
+    try {
+        return sendResponse(res, 'Adding a new product', 201);
+    } catch (err) {
+        next(err);
+    }
 };
 
-// POST /products
-const addProduct = (req, res) => {
-    const result = productService.addProduct();
-    res.send(result);
+const getProductById = (req, res, next) => {
+    try {
+        const { id } = req.params;
+        if (isNaN(id)) {
+            const err = new Error('Invalid Product ID. ID must be a number.');
+            err.statusCode = 400;
+            throw err;
+        }
+        return sendResponse(res, `Fetching product with ID: ${id}`);
+    } catch (err) {
+        next(err);
+    }
 };
 
 module.exports = {
     getAllProducts,
-    getProductById,
-    addProduct
+    addProduct,
+    getProductById
 };
